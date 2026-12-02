@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINDCOLLEGE.AI — Stream Fit Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700;1,9..144,800&family=Patrick+Hand&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-portrait.png" fetchpriority="high">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-hero: #07080f;
+      --bg-deep: #090b15;
+      --text-white: #ffffff;
+      --text-soft: rgba(232, 235, 248, 0.88);
+      --text-muted: rgba(206, 212, 235, 0.72);
+      --text-ink: #151726;
+      --pink: #f53b8b;
+      --magenta: #da46d8;
+      --violet: #7c3aed;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-heading: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      --font-accent-italic: "Fraunces", Georgia, serif;
+      --font-hand: "Patrick Hand", "Comic Sans MS", cursive, sans-serif;
+    }
+
+    html {
+      background-color: var(--bg-hero);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-white);
+      background-color: var(--bg-hero);
+      overflow-x: clip;
+      min-block-size: 100dvh;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    /* ================= BRAND WORDMARK (FINDCOLLEGE normal + .AI bold, ALL CAPS) ================= */
+    .brand-name {
+      display: inline-flex;
+      align-items: baseline;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .brand-regular {
+      font-weight: 400;
+    }
+
+    .brand-bold {
+      font-weight: 800;
+    }
+
+    /* ================= SHARED CTA BUTTON & MOTION ================= */
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding-inline: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(90deg, #f53b8b 0%, #e144bd 48%, #8338f4 84%, #6a32f7 100%);
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow:
+        0 10px 30px -2px rgba(225, 68, 189, 0.52),
+        0 0 26px rgba(124, 58, 237, 0.36),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -2px 6px rgba(72, 14, 130, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -40%;
+      inline-size: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 14px 36px -2px rgba(225, 68, 189, 0.68),
+        0 0 34px rgba(124, 58, 237, 0.5),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-btn:focus-visible {
+      outline: 2px solid #f472b6;
+      outline-offset: 4px;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 48% 58% at 72% 48%, rgba(168, 85, 247, 0.28) 0%, rgba(99, 102, 241, 0.14) 44%, transparent 74%),
+        radial-gradient(ellipse 36% 42% at 93% 44%, rgba(236, 72, 153, 0.28) 0%, rgba(192, 38, 211, 0.1) 52%, transparent 78%),
+        radial-gradient(ellipse 38% 36% at 68% 18%, rgba(96, 165, 250, 0.18) 0%, rgba(124, 58, 237, 0.1) 48%, transparent 75%),
+        radial-gradient(ellipse 34% 38% at 15% 78%, rgba(30, 27, 75, 0.34) 0%, transparent 70%),
+        linear-gradient(180deg, #070811 0%, #090b16 60%, #0b0d19 100%);
+      overflow: clip;
+    }
+
+    .hero-sparkles {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-inline-size: 1040px;
+      margin-inline: auto;
+      padding-inline: 36px;
+      padding-block-start: 22px;
+      /* Extra bottom clearance ensures dark background & girl extend past deepest torn-paper valley (4.76vw) */
+      padding-block-end: calc(76px + 4.8vw);
+      min-block-size: calc(660px + 4.8vw);
+    }
+
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      inset-inline-end: 24px;
+      inset-block-start: 102px;
+      inline-size: 540px;
+      block-size: 540px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 52% 44%, rgba(255, 234, 198, 0.24) 0%, rgba(192, 132, 252, 0.25) 36%, rgba(124, 58, 237, 0.14) 58%, transparent 76%);
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-white);
+      min-inline-size: 0;
+    }
+
+    .brand-logo-img {
+      inline-size: 38px;
+      block-size: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.55));
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-lockup-img {
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.45));
+    }
+
+    .brand-logo .brand-name {
+      font-size: 21px;
+    }
+
+    .brand-logo:focus-visible {
+      outline: 2px solid #a78bfa;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .trust-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      block-size: 34px;
+      padding-inline: 13px;
+      border-radius: 999px;
+      background: rgba(18, 21, 35, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 500;
+      color: #eef0f9;
+      white-space: nowrap;
+      letter-spacing: -0.005em;
+    }
+
+    .trust-pill svg {
+      flex-shrink: 0;
+      color: #d6dbf5;
+    }
+
+    /* ================= HERO COPY COLUMN ================= */
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-inline-size: 470px;
+      min-inline-size: 0;
+      padding-block-start: 48px;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-inline-size: 0;
+    }
+
+    .eyebrow-text {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #e2e5f3;
+      white-space: nowrap;
+    }
+
+    .eyebrow-line {
+      flex: 1;
+      max-inline-size: 120px;
+      min-inline-size: 24px;
+      block-size: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    .hero-title {
+      margin-block-start: 16px;
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      font-size: 56px;
+      line-height: 1.03;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-white);
+    }
+
+    .hero-title-line {
+      display: block;
+    }
+
+    .hero-title-accent-wrap {
+      position: relative;
+      display: inline-block;
+      padding-block-end: 10px;
+      max-inline-size: 100%;
+    }
+
+    .hero-title-accent {
+      font-family: var(--font-accent-italic);
+      font-optical-sizing: auto;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      padding-inline-end: 8px;
+      background: linear-gradient(90deg, #ff9993 0%, #f85aa7 38%, #da46d8 70%, #9b5cf9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-underline {
+      position: absolute;
+      inset-inline-start: 36.5%;
+      inset-block-end: 1px;
+      inline-size: 62%;
+      block-size: 15px;
+      pointer-events: none;
+    }
+
+    .hero-subcopy {
+      margin-block-start: 12px;
+      max-inline-size: 405px;
+      font-size: 16.2px;
+      line-height: 1.48;
+      font-weight: 400;
+      color: var(--text-soft);
+      letter-spacing: -0.005em;
+    }
+
+    .cta-wrap {
+      margin-block-start: 24px;
+    }
+
+    .hero-cta-btn {
+      inline-size: 404px;
+      max-inline-size: 100%;
+      block-size: 62px;
+      font-size: 19px;
+    }
+
+    /* ================= HERO HIGHLIGHTS ================= */
+    .hero-highlights {
+      margin-block-start: 28px;
+      inline-size: 404px;
+      max-inline-size: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      list-style: none;
+    }
+
+    .highlight-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-inline: 8px;
+      gap: 9px;
+      min-inline-size: 0;
+    }
+
+    .highlight-item + .highlight-item::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 4px;
+      inline-size: 1px;
+      block-size: 58px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.24) 45%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    .highlight-icon {
+      block-size: 32px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 8px rgba(196, 181, 253, 0.35));
+    }
+
+    .highlight-text {
+      font-size: 13px;
+      line-height: 1.28;
+      font-weight: 500;
+      color: #e9ecf7;
+    }
+
+    /* ================= HERO PORTRAIT & FLOATING CARDS ================= */
+    .hero-visual {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: 560px;
+      max-inline-size: 100%;
+      pointer-events: none;
+    }
+
+    .hero-portrait {
+      position: absolute;
+      inset-inline-end: 10px;
+      inset-block-end: 0;
+      inline-size: 516px;
+      block-size: auto;
+      z-index: 2;
+      filter: drop-shadow(0 0 28px rgba(168, 85, 247, 0.28));
+    }
+
+    .stream-card {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .stream-card-label {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .stream-card--science {
+      inset-inline-start: 16px;
+      inset-block-start: 108px;
+      inline-size: 130px;
+      block-size: 98px;
+      --card-rot: -11deg;
+      transform: rotate(var(--card-rot));
+      background: linear-gradient(145deg, rgba(46, 48, 82, 0.56) 0%, rgba(20, 22, 42, 0.7) 100%);
+      border: 1px solid rgba(139, 152, 255, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.24), 0 0 22px rgba(99, 102, 241, 0.24);
+    }
+
+    .stream-card--commerce {
+      inset-inline-start: 198px;
+      inset-block-start: 88px;
+      inline-size: 138px;
+      block-size: 94px;
+      --card-rot: 6deg;
+      transform: rotate(var(--card-rot));
+      background: linear-gradient(145deg, rgba(60, 74, 128, 0.54) 0%, rgba(28, 32, 66, 0.68) 100%);
+      border: 1px solid rgba(165, 180, 252, 0.48);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 0 24px rgba(129, 140, 248, 0.28);
+    }
+
+    .stream-card--arts {
+      inset-inline-start: 332px;
+      inset-block-start: 170px;
+      inline-size: 104px;
+      block-size: 92px;
+      --card-rot: 10deg;
+      transform: rotate(var(--card-rot));
+      background: linear-gradient(145deg, rgba(105, 52, 118, 0.56) 0%, rgba(44, 24, 58, 0.72) 100%);
+      border: 1px solid rgba(232, 121, 249, 0.46);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.24), 0 0 24px rgba(217, 70, 239, 0.28);
+    }
+
+    .stream-card--other {
+      inset-inline-start: 344px;
+      inset-block-start: 288px;
+      inline-size: 98px;
+      block-size: 106px;
+      --card-rot: 9deg;
+      transform: rotate(var(--card-rot));
+      gap: 4px;
+      background: linear-gradient(145deg, rgba(114, 52, 110, 0.54) 0%, rgba(48, 22, 54, 0.7) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.44);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.24), 0 0 24px rgba(236, 72, 153, 0.28);
+    }
+
+    .stream-card--other .stream-card-label {
+      font-size: 13.5px;
+      line-height: 1.12;
+      font-weight: 500;
+    }
+
+    /* ================= TORN PARCHMENT PAPER SECTION (SEAMLESS TWO-LAYER ARCHITECTURE) ================= */
+    .paper-section {
+      position: relative;
+      z-index: 6;
+      margin-block-start: calc(-1 * (18px + 4.8vw));
+      background: transparent;
+      overflow-x: clip;
+      color: var(--text-ink);
+    }
+
+    /* Layer 1: Authentic torn top edge only, fading smoothly into Layer 2 below deepest valley */
+    .paper-edge-cap {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: max(220px, 28vw);
+      overflow: clip;
+      pointer-events: none;
+      z-index: 1;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+    }
+
+    .paper-edge-img {
+      position: relative;
+      inset-block-start: 0;
+      inset-inline-start: -3%;
+      inline-size: 106%;
+      max-inline-size: none;
+      block-size: auto;
+      filter: brightness(1.03) saturate(0.86) drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.34));
+    }
+
+    /* Layer 2: Solid warm parchment extension starting strictly BELOW deepest torn valley (4.8vw > 4.76vw) */
+    .paper-body-fill {
+      position: absolute;
+      inset-block-start: 4.8vw;
+      inset-inline: 0;
+      inset-block-end: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 68% 46% at 50% 24%, rgba(255, 250, 243, 0.65) 0%, transparent 72%),
+        linear-gradient(180deg, #efdfcc 0%, #ead6c0 55%, #e2cbb4 100%);
+    }
+
+    .paper-body-fill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .paper-inner {
+      position: relative;
+      z-index: 2;
+      max-inline-size: 1040px;
+      margin-inline: auto;
+      padding-inline: 36px;
+      padding-block-start: calc(34px + 4.8vw);
+      padding-block-end: 56px;
+    }
+
+    /* ================= EDITORIAL ROW ================= */
+    .editorial-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr) 170px;
+      align-items: center;
+      gap: 12px;
+      margin-block-end: 26px;
+    }
+
+    .trophy-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateY(4px) rotate(-5deg);
+    }
+
+    .editorial-heading {
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      text-align: center;
+      color: #161827;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+
+    .editorial-line1 {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .editorial-line2 {
+      display: block;
+      margin-block-start: 2px;
+      font-size: 30px;
+      line-height: 1.22;
+    }
+
+    .clarity-phrase {
+      position: relative;
+      display: inline-block;
+      font-family: var(--font-accent-italic);
+      font-optical-sizing: auto;
+      font-style: italic;
+      font-weight: 700;
+      padding-inline-end: 4px;
+    }
+
+    .clarity-underline {
+      position: absolute;
+      inset-inline-start: -4px;
+      inset-block-end: -9px;
+      inline-size: 105%;
+      block-size: 15px;
+      pointer-events: none;
+    }
+
+    .future-phrase {
+      font-family: var(--font-accent-italic);
+      font-optical-sizing: auto;
+      font-style: italic;
+      font-weight: 600;
+      color: #1d2033;
+    }
+
+    .loop-arrow-svg {
+      position: absolute;
+      inset-inline-end: 162px;
+      inset-block-end: -24px;
+      inline-size: 106px;
+      block-size: 52px;
+      pointer-events: none;
+    }
+
+    .hand-oval-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: 168px;
+      block-size: 106px;
+      margin-inline-start: auto;
+      transform: translateY(-4px) rotate(-6deg);
+    }
+
+    .hand-oval-svg {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+    }
+
+    .hand-oval-text {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-hand);
+      font-size: 16.5px;
+      line-height: 1.2;
+      color: #191b2a;
+      text-align: center;
+    }
+
+    /* ================= UPGRADED REWARD BANNER CARD ================= */
+    .reward-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 10% 52%, rgba(251, 146, 60, 0.25) 0%, rgba(244, 114, 182, 0.12) 34%, transparent 56%),
+        linear-gradient(135deg, #2b2a36 0%, #1f1f2b 54%, #171823 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 38px -10px rgba(24, 19, 32, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .reward-visual {
+      position: relative;
+      flex-shrink: 0;
+      inline-size: 126px;
+      block-size: 104px;
+      display: grid;
+      place-items: center;
+    }
+
+    .gift-svg {
+      inline-size: 92px;
+      block-size: 92px;
+      transform: translateY(-8px);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.26));
+    }
+
+    .reward-pill {
+      position: absolute;
+      inset-block-end: 6px;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) rotate(-3.5deg);
+      padding: 4px 16px 5px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fdd4d8 0%, #f4a4b4 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      color: #931d46;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .reward-divider {
+      flex-shrink: 0;
+      inline-size: 1px;
+      block-size: 92px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    .reward-body {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    .reward-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-block-end: 13px;
+    }
+
+    .reward-title {
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .reward-value-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .reward-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 18px;
+    }
+
+    .reward-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px;
+      margin-inline: -8px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #eef0f9;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .reward-item:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      transform: translateX(2px);
+    }
+
+    .reward-check {
+      flex-shrink: 0;
+      color: #f04898;
+    }
+
+    .reward-inline-cta {
+      flex-shrink: 0;
+      block-size: 46px;
+      padding-inline: 20px;
+      font-size: 14.5px;
+    }
+
+    /* ================= INTERACTIVE 1-CLICK WARM-UP TEASER (PSYCHOLOGICAL HOOK) ================= */
+    .warmup-card {
+      margin-block-start: 24px;
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: rgba(255, 250, 245, 0.78);
+      border: 1.5px solid rgba(25, 23, 38, 0.12);
+      box-shadow: 0 12px 28px -10px rgba(72, 48, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .warmup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-block-end: 10px;
+    }
+
+    .warmup-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b4236c;
+    }
+
+    .warmup-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #31344a;
+    }
+
+    .warmup-progress-track {
+      inline-size: 110px;
+      block-size: 7px;
+      border-radius: 999px;
+      background: rgba(21, 23, 38, 0.12);
+      overflow: hidden;
+    }
+
+    .warmup-progress-bar {
+      inline-size: 4%;
+      block-size: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f53b8b, #7c3aed);
+      transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .warmup-question {
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #161827;
+      margin-block-end: 16px;
+    }
+
+    .warmup-options {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .warmup-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 23, 38, 0.14);
+      background: #ffffff;
+      color: #161827;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(21, 23, 38, 0.05);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .warmup-option:hover {
+      transform: translateY(-2px);
+      border-color: rgba(218, 70, 216, 0.55);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
+    }
+
+    .warmup-option[aria-pressed="true"] {
+      border-color: #d946ef;
+      background: linear-gradient(150deg, #fff1f8 0%, #f5efff 100%);
+      box-shadow: 0 8px 24px rgba(217, 70, 239, 0.2), inset 0 0 0 1px rgba(217, 70, 239, 0.35);
+    }
+
+    .warmup-option:focus-visible {
+      outline: 2px solid #7c3aed;
+      outline-offset: 2px;
+    }
+
+    .warmup-opt-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 8px;
+      background: rgba(124, 58, 237, 0.1);
+      color: #6d28d9;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .warmup-option[aria-pressed="true"] .warmup-opt-badge {
+      background: linear-gradient(135deg, #f53b8b, #7c3aed);
+      color: #ffffff;
+    }
+
+    .warmup-opt-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #161827;
+    }
+
+    .warmup-opt-sub {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #4b4f68;
+    }
+
+    .warmup-result {
+      margin-block-start: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1a1b28 0%, #241d35 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .warmup-result[hidden] {
+      display: none;
+    }
+
+    .warmup-insight-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f9a8d4;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-block-end: 3px;
+    }
+
+    .warmup-insight-copy {
+      font-size: 14.5px;
+      color: #eef0f9;
+      line-height: 1.4;
+    }
+
+    .warmup-cta-btn {
+      block-size: 46px;
+      padding-inline: 20px;
+      font-size: 14.5px;
+      white-space: nowrap;
+    }
+
+    /* ================= DARK COSMIC LOWER SECTIONS ================= */
+    .dark-sections {
+      position: relative;
+      background:
+        radial-gradient(ellipse 52% 28% at 80% 14%, rgba(139, 92, 246, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 46% 24% at 15% 48%, rgba(236, 72, 153, 0.12) 0%, transparent 72%),
+        radial-gradient(ellipse 56% 28% at 50% 88%, rgba(124, 58, 237, 0.2) 0%, transparent 70%),
+        linear-gradient(180deg, #0b0d19 0%, #070811 55%, #06070d 100%);
+      color: #ffffff;
+      overflow-x: clip;
+    }
+
+    .section-shell {
+      max-inline-size: 1040px;
+      margin-inline: auto;
+      padding-inline: 36px;
+      padding-block: 68px;
+    }
+
+    .section-shell--tight-top {
+      padding-block-start: 72px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f472b6;
+      margin-block-end: 12px;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ff9993 0%, #f85aa7 42%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ================= TANGIBLE REPORT PREVIEW SECTION ================= */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .preview-lead {
+      margin-block-start: 16px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    .preview-points {
+      list-style: none;
+      margin-block: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #e7eaf7;
+    }
+
+    .preview-point-icon {
+      flex-shrink: 0;
+      margin-block-start: 2px;
+      display: grid;
+      place-items: center;
+      inline-size: 24px;
+      block-size: 24px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #f472b6;
+    }
+
+    .preview-cta-btn {
+      block-size: 54px;
+      padding-inline: 28px;
+      font-size: 16px;
+    }
+
+    /* Mock Report Card */
+    .report-mockup {
+      position: relative;
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(28, 31, 52, 0.88) 0%, rgba(14, 16, 30, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(139, 92, 246, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .report-mock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-end: 16px;
+      border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .report-mock-brand {
+      font-size: 12.5px;
+    }
+
+    .report-mock-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .report-bars {
+      margin-block-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .report-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .report-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #eef0f9;
+    }
+
+    .report-bar-pct {
+      color: #f9a8d4;
+      font-weight: 700;
+    }
+
+    .report-bar-track {
+      block-size: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .report-bar-fill {
+      block-size: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f53b8b 0%, #a855f7 100%);
+    }
+
+    .report-lock-banner {
+      margin-block-start: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px dashed rgba(192, 132, 252, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .report-lock-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e9d5ff;
+    }
+
+    .report-lock-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #161827;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .report-lock-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.95);
+    }
+
+    .report-roadmap-strip {
+      margin-block-start: 18px;
+      padding-block-start: 14px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+
+    .roadmap-node {
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .roadmap-yr {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #f472b6;
+      letter-spacing: 0.05em;
+    }
+
+    .roadmap-goal {
+      display: block;
+      margin-block-start: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* ================= 3-STEP HOW IT WORKS ================= */
+    .steps-header {
+      text-align: center;
+      max-inline-size: 620px;
+      margin-inline: auto;
+      margin-block-end: 36px;
+    }
+
+    .steps-sub {
+      margin-block-start: 12px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      padding: 26px 24px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(25, 28, 46, 0.78) 0%, rgba(14, 16, 28, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 114, 182, 0.38);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(245, 59, 139, 0.14);
+      border: 1px solid rgba(245, 59, 139, 0.32);
+      color: #f9a8d4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-block-end: 14px;
+    }
+
+    .step-title {
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      font-size: 19.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      margin-block-end: 8px;
+    }
+
+    .step-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* ================= STUDENT TRANSFORMATIONS (SOCIAL PROOF) ================= */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-block-start: 34px;
+    }
+
+    .story-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 20px;
+      background: rgba(20, 22, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .story-stars {
+      color: #fbbf24;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-block-end: 10px;
+    }
+
+    .story-quote {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #e7eaf8;
+    }
+
+    .story-outcome {
+      display: inline-block;
+      margin-block-start: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      color: #ddd6fe;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .story-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-start: 14px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+
+    .story-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .story-meta {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* ================= FINAL CONVERSION BANNER & FOOTER ================= */
+    .final-cta-box {
+      position: relative;
+      padding: 48px 32px;
+      border-radius: 26px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 65% 80% at 50% 0%, rgba(236, 72, 153, 0.22) 0%, transparent 70%),
+        linear-gradient(145deg, rgba(30, 32, 56, 0.9) 0%, rgba(15, 17, 30, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-block-end: 18px;
+    }
+
+    .live-dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .final-cta-sub {
+      max-inline-size: 560px;
+      margin: 14px auto 28px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    .final-cta-btn {
+      inline-size: min(100%, 360px);
+      block-size: 60px;
+      font-size: 18px;
+    }
+
+    .risk-reversal {
+      margin-block-start: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      border-block-start: 1px solid rgba(255, 255, 255, 0.09);
+      padding-block: 28px;
+      padding-inline: 36px;
+      max-inline-size: 1040px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .site-footer .brand-name {
+      font-size: 16px;
+    }
+
+    /* ================= 2-STEP LEAD CAPTURE MODAL (<dialog>) ================= */
+    dialog.assessment-dialog {
+      margin: auto;
+      inline-size: min(94vw, 500px);
+      max-block-size: 92dvh;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(236, 72, 153, 0.16) 0%, transparent 48%),
+        linear-gradient(165deg, #16192c 0%, #0b0d19 100%);
+      color: #ffffff;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    dialog.assessment-dialog::backdrop {
+      background: rgba(5, 6, 13, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 16px;
+    }
+
+    .dialog-brand {
+      font-size: 15px;
+    }
+
+    .dialog-close {
+      display: grid;
+      place-items: center;
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .dialog-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .dialog-close:focus-visible {
+      outline: 2px solid #f472b6;
+      outline-offset: 2px;
+    }
+
+    .modal-progress {
+      margin-block-end: 18px;
+    }
+
+    .modal-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f9a8d4;
+      margin-block-end: 7px;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-progress-track {
+      block-size: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .modal-progress-fill {
+      inline-size: 50%;
+      block-size: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f53b8b, #7c3aed);
+      transition: inline-size 0.3s ease;
+    }
+
+    .dialog-title {
+      font-family: var(--font-heading);
+      font-optical-sizing: auto;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-block-end: 6px;
+    }
+
+    .dialog-subtitle {
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--text-muted);
+      margin-block-end: 18px;
+    }
+
+    .intake-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #eef0f9;
+    }
+
+    .form-label span {
+      color: #f472b6;
+    }
+
+    .form-control {
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(9, 11, 22, 0.85);
+      color: #ffffff;
+      font-size: max(1rem, 16px);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(186, 194, 222, 0.48);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22);
+    }
+
+    .form-control[aria-invalid="true"],
+    .form-control:user-invalid {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-inline-end: 42px;
+    }
+
+    .field-error {
+      font-size: 12.5px;
+      color: #fda4af;
+      min-block-size: 16px;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .intake-submit-btn {
+      margin-block-start: 6px;
+      inline-size: 100%;
+      block-size: 52px;
+      font-size: 16px;
+    }
+
+    .intake-privacy {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Step 2 Next Step Handoff Container */
+    .step2-panel[hidden],
+    .step1-panel[hidden] {
+      display: none;
+    }
+
+    #step2-heading:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    #step2-heading:focus-visible {
+      outline: 2px solid rgba(192, 132, 252, 0.75);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .step2-summary {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-block-end: 16px;
+    }
+
+    .step2-hook-box {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px dashed rgba(192, 132, 252, 0.45);
+      margin-block-end: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ede9fe;
+    }
+
+    .step2-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= SUBTLE MOTION (RESPECTING REDUCED MOTION) ================= */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes cardFloat {
+        0%, 100% { transform: rotate(var(--card-rot, 0deg)) translateY(0); }
+        50% { transform: rotate(var(--card-rot, 0deg)) translateY(-5px); }
+      }
+
+      @keyframes sheenMove {
+        0%, 72% { inset-inline-start: -45%; }
+        100% { inset-inline-start: 130%; }
+      }
+
+      @keyframes pulseDot {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.35); opacity: 0.7; }
+      }
+
+      .stream-card--science { animation: cardFloat 5.2s ease-in-out infinite; }
+      .stream-card--commerce { animation: cardFloat 5.8s ease-in-out 0.6s infinite; }
+      .stream-card--arts { animation: cardFloat 4.9s ease-in-out 1.1s infinite; }
+      .stream-card--other { animation: cardFloat 5.5s ease-in-out 0.3s infinite; }
+
+      .cta-btn::after { animation: sheenMove 5.5s ease-in-out infinite; }
+      .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+    }
+
+    /* ================= TABLET & MOBILE RESPONSIVENESS ================= */
+    @media (max-width: 960px) {
+      .hero-inner {
+        padding-inline: 24px;
+        padding-block-end: calc(48px + 4.8vw);
+        min-block-size: auto;
+      }
+
+      .hero-content {
+        max-inline-size: 100%;
+        padding-block-start: 34px;
+      }
+
+      .hero-title {
+        font-size: clamp(38px, 8vw, 52px);
+      }
+
+      /* Clean bounded visual stage on tablet/mobile */
+      .hero-visual {
+        position: relative;
+        inset: auto;
+        inline-size: 100%;
+        max-inline-size: 460px;
+        margin-inline: auto;
+        margin-block-start: 28px;
+        margin-block-end: calc(-1 * (48px + 4.8vw));
+        aspect-ratio: 460 / 435;
+      }
+
+      .hero-portrait {
+        inset-inline-start: 50%;
+        inset-inline-end: auto;
+        inset-block-end: 0;
+        transform: translateX(-50%);
+        inline-size: 86%;
+      }
+
+      .stream-card {
+        transform: rotate(var(--card-rot)) scale(0.86);
+      }
+
+      .stream-card--science { inset-inline-start: 2%; inset-block-start: 10%; }
+      .stream-card--commerce { inset-inline-start: 58%; inset-block-start: 4%; }
+      .stream-card--arts { inset-inline-start: 74%; inset-block-start: 30%; }
+      .stream-card--other { inset-inline-start: 75%; inset-block-start: 56%; }
+
+      .paper-inner {
+        padding-inline: 24px;
+      }
+
+      .editorial-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 14px;
+      }
+
+      .loop-arrow-svg {
+        display: none;
+      }
+
+      .hand-oval-wrap {
+        margin-inline-start: 0;
+        transform: rotate(-4deg);
+      }
+
+      .reward-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        gap: 18px;
+      }
+
+      .reward-divider {
+        inline-size: 100%;
+        block-size: 1px;
+      }
+
+      .reward-list {
+        grid-template-columns: 1fr;
+      }
+
+      .reward-inline-cta {
+        inline-size: 100%;
+      }
+
+      .warmup-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .preview-grid,
+      .steps-grid,
+      .stories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-inner {
+        padding-inline: 18px;
+        padding-block-start: 18px;
+      }
+
+      .hero-inner::before {
+        inset-inline-end: -40px;
+        inset-block-start: 280px;
+        inline-size: 360px;
+        block-size: 360px;
+      }
+
+      .brand-logo-img {
+        inline-size: 32px;
+        block-size: 32px;
+      }
+
+      .brand-logo .brand-name {
+        font-size: 18px;
+      }
+
+      .trust-pills {
+        gap: 7px;
+      }
+
+      .trust-pill {
+        block-size: 29px;
+        padding-inline: 10px;
+        font-size: 11px;
+        gap: 5px;
+      }
+
+      .hero-content {
+        padding-block-start: 26px;
+      }
+
+      .eyebrow-text {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .hero-title {
+        font-size: clamp(33px, 9.6vw, 44px);
+      }
+
+      .hero-subcopy {
+        font-size: 15px;
+      }
+
+      .hero-cta-btn {
+        inline-size: 100%;
+        block-size: 56px;
+        font-size: 17px;
+      }
+
+      .hero-highlights {
+        inline-size: 100%;
+      }
+
+      .highlight-item {
+        padding-inline: 4px;
+      }
+
+      .highlight-text {
+        font-size: 11.5px;
+      }
+
+      .hero-visual {
+        max-inline-size: 354px;
+        aspect-ratio: 354 / 382;
+      }
+
+      .hero-portrait {
+        inline-size: 80%;
+      }
+
+      .stream-card {
+        transform: rotate(var(--card-rot)) scale(0.7);
+        transform-origin: top left;
+      }
+
+      .stream-card--science { inset-inline-start: 1%; inset-block-start: 2%; }
+      .stream-card--commerce { inset-inline-start: 62%; inset-block-start: 0%; }
+      .stream-card--arts { inset-inline-start: 74%; inset-block-start: 27%; }
+      .stream-card--other { inset-inline-start: 75%; inset-block-start: 54%; }
+
+      .paper-inner,
+      .section-shell,
+      .site-footer {
+        padding-inline: 18px;
+      }
+
+      .paper-inner {
+        padding-block-start: calc(30px + 5.2vw);
+        padding-block-end: 40px;
+      }
+
+      .editorial-line1 {
+        font-size: 22px;
+      }
+
+      .editorial-line2 {
+        font-size: 23px;
+      }
+
+      .warmup-card {
+        padding: 20px 18px;
+      }
+
+      .warmup-question {
+        font-size: 18px;
+      }
+
+      .warmup-options {
+        grid-template-columns: 1fr;
+      }
+
+      .report-roadmap-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .final-cta-box {
+        padding: 36px 20px;
+      }
+
+      dialog.assessment-dialog {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- ================= DARK COSMIC HERO SECTION ================= -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <svg class="hero-sparkles" viewBox="0 0 935 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#f8e8ff">
+          <circle cx="485" cy="112" r="1.2" opacity="0.35"/>
+          <circle cx="512" cy="84" r="1.6" opacity="0.28"/>
+          <circle cx="628" cy="164" r="1.3" opacity="0.45"/>
+          <circle cx="655" cy="96" r="1.1" opacity="0.3"/>
+          <circle cx="792" cy="118" r="1.5" opacity="0.4"/>
+          <circle cx="888" cy="108" r="1.4" opacity="0.32"/>
+          <circle cx="896" cy="276" r="1.8" opacity="0.36"/>
+          <circle cx="772" cy="238" r="1.2" opacity="0.42"/>
+          <circle cx="468" cy="274" r="1.4" opacity="0.38"/>
+          <circle cx="456" cy="368" r="1.7" opacity="0.34"/>
+          <circle cx="515" cy="402" r="1.2" opacity="0.3"/>
+          <circle cx="868" cy="436" r="1.6" opacity="0.28"/>
+          <circle cx="912" cy="382" r="1.3" opacity="0.4"/>
+          <circle cx="604" cy="212" r="1.1" opacity="0.5"/>
+          <circle cx="745" cy="186" r="1.5" opacity="0.35"/>
+          <circle cx="388" cy="148" r="1.0" opacity="0.22"/>
+          <circle cx="540" cy="64" r="1.2" opacity="0.25"/>
+          <circle cx="835" cy="68" r="1.3" opacity="0.3"/>
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <!-- Header: Brand Logo + 3 Trust Pills -->
+        <header class="site-header">
+          <a href="#" class="brand-logo" aria-label="FINDCOLLEGE.AI Home">
+            <img class="brand-logo-img" src="assets/logo-cube.png" alt="" width="500" height="500">
+            <span class="brand-name"><span class="brand-regular">FINDCOLLEGE</span><strong class="brand-bold">.AI</strong></span>
+          </a>
+
+          <ul class="trust-pills" aria-label="Platform highlights">
+            <li class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="3.5"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a3.5 3.5 0 0 1 0 6.74"/>
+              </svg>
+              <span>1.2L+ Students Assessed</span>
+            </li>
+            <li class="trust-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L4.5 5.8v5.5c0 5.1 3.2 9.5 7.5 10.7 4.3-1.2 7.5-5.6 7.5-10.7V5.8L12 2.5z"/>
+                <path d="M8.8 12.2l2.2 2.2 4.4-4.4"/>
+              </svg>
+              <span>AI-Powered</span>
+            </li>
+            <li class="trust-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/>
+              </svg>
+              <span>5-Min Test</span>
+            </li>
+          </ul>
+        </header>
+
+        <!-- Hero Left Column -->
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="eyebrow-text">STREAM FIT ASSESSMENT</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-title-line">Know Your</span>
+            <span class="hero-title-line">Right Stream.</span>
+            <span class="hero-title-line">Unlock Your</span>
+            <span class="hero-title-accent-wrap">
+              <span class="hero-title-accent">Real Potential.</span>
+              <svg class="hero-underline" viewBox="0 0 266 15" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroUnderlineGrad" x1="0" y1="8" x2="266" y2="8" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF4DA3"/>
+                    <stop offset="55%" stop-color="#D946EF"/>
+                    <stop offset="100%" stop-color="#9A5CF9" stop-opacity="0.72"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 11.5C68 5.2 174 3.4 261 7.2" stroke="url(#heroUnderlineGrad)" stroke-width="5.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-subcopy">
+            A quick, research-backed assessment to discover your strengths, best-fit stream and a personalised 5&#8209;year career roadmap.
+          </p>
+
+          <div class="cta-wrap">
+            <button type="button" class="cta-btn hero-cta-btn" data-open-start-modal>
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 3.6C5 2.7 6 2.15 6.8 2.65L16.8 8.9C17.55 9.35 17.55 10.45 16.8 10.9L6.8 17.15C6 17.65 5 17.1 5 16.2V3.6Z" fill="#FFFFFF"/>
+              </svg>
+              <span>Start Your Assessment</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <ul class="hero-highlights">
+            <li class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <defs>
+                    <linearGradient id="hiGrad1" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="100%" stop-color="#D8B4FE"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M11 3.5H17M14 3.5V6.5" stroke="url(#hiGrad1)" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M21 7.2L22.6 5.6" stroke="url(#hiGrad1)" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="14" cy="15.5" r="8.5" stroke="url(#hiGrad1)" stroke-width="1.9"/>
+                  <path d="M14 11.2V15.5L16.8 17.6" stroke="#F472B6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="highlight-text">Just<br>5 Minutes</span>
+            </li>
+            <li class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                  <defs>
+                    <linearGradient id="hiGrad2" x1="4" y1="4" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E0E7FF"/>
+                      <stop offset="100%" stop-color="#C084FC"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="14" cy="16" r="9.5" stroke="url(#hiGrad2)" stroke-width="1.8"/>
+                  <circle cx="14" cy="16" r="5.6" stroke="url(#hiGrad2)" stroke-width="1.7"/>
+                  <circle cx="14" cy="16" r="2.1" fill="#F472B6"/>
+                  <path d="M25.5 4.5L15 15" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M21.5 4.5H25.5V8.5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="highlight-text">Your<br>Ideal Stream</span>
+            </li>
+            <li class="highlight-item">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="32" height="30" viewBox="0 0 32 30" fill="none">
+                  <defs>
+                    <linearGradient id="hiGrad3" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F5D0FE"/>
+                      <stop offset="100%" stop-color="#A78BFA"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M16 17V4.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M16 5.2H24.8L22.3 8.8L24.8 12.4H16" stroke="url(#hiGrad3)" stroke-width="1.8" stroke-linejoin="round" fill="rgba(217,70,239,0.2)"/>
+                  <path d="M7 25.5C9.5 22.8 14.5 22.8 18 22.2C21.5 21.6 23.5 19.5 19.5 18.2C17.2 17.5 14 17.4 12.5 17.4" stroke="url(#hiGrad3)" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M11 25.5H24.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="highlight-text">5&#8209;Year<br>Career Roadmap</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Right Visual: Portrait + 4 Floating Glass Cards -->
+        <div class="hero-visual">
+          <img
+            class="hero-portrait"
+            src="assets/hero-portrait.png"
+            alt="Thoughtful young student wearing headphones around her neck and looking upward"
+            width="1216"
+            height="1293"
+            fetchpriority="high"
+          >
+
+          <div class="stream-card stream-card--science" aria-hidden="true">
+            <svg width="26" height="28" viewBox="0 0 28 30" fill="none" stroke="#EAEDFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 3.5H17.5"/>
+              <path d="M11.8 3.5V10.8L5.4 22.4C4.6 23.8 5.6 25.5 7.2 25.5H20.8C22.4 25.5 23.4 23.8 22.6 22.4L16.2 10.8V3.5"/>
+              <path d="M7.8 18.8H20.2" stroke="#C7D2FE"/>
+              <circle cx="12.5" cy="22" r="0.9" fill="#EAEDFF" stroke="none"/>
+              <circle cx="16.2" cy="21.2" r="1.1" fill="#EAEDFF" stroke="none"/>
+            </svg>
+            <span class="stream-card-label">Science?</span>
+          </div>
+
+          <div class="stream-card stream-card--commerce" aria-hidden="true">
+            <svg width="30" height="26" viewBox="0 0 32 28" fill="none" stroke="#EEF2FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 14.5L13.5 6.5L19 10.5L26.5 4.2"/>
+              <path d="M22.8 4.2H26.5V7.9"/>
+              <rect x="6" y="18" width="4" height="7" rx="0.8"/>
+              <rect x="13.5" y="13.5" width="4" height="11.5" rx="0.8"/>
+              <rect x="21" y="10.5" width="4" height="14.5" rx="0.8"/>
+            </svg>
+            <span class="stream-card-label">Commerce?</span>
+          </div>
+
+          <div class="stream-card stream-card--arts" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FCE7F3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4C8.4 4 4 8.2 4 13.5C4 18.8 8.2 23 13.5 23C14.8 23 15.8 22.1 15.8 20.9C15.8 20.3 15.6 19.8 15.2 19.4C14.8 19 14.6 18.5 14.6 17.9C14.6 16.8 15.5 16 16.6 16H18.8C21.8 16 24 13.8 24 10.9C24 7 19.5 4 14 4Z"/>
+              <circle cx="9.2" cy="12" r="1.15" fill="#FCE7F3" stroke="none"/>
+              <circle cx="12.5" cy="8.7" r="1.15" fill="#FCE7F3" stroke="none"/>
+              <circle cx="17.2" cy="9.2" r="1.15" fill="#FCE7F3" stroke="none"/>
+              <circle cx="19.6" cy="12.5" r="1.15" fill="#FCE7F3" stroke="none"/>
+              <path d="M20.5 22.5L25.5 16.5" stroke-width="1.7"/>
+            </svg>
+            <span class="stream-card-label">Arts?</span>
+          </div>
+
+          <div class="stream-card stream-card--other" aria-hidden="true">
+            <svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#FDF2F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 10.2C8.5 7.4 10.6 5.5 13.3 5.5C16.1 5.5 18 7.3 18 9.9C18 12.2 16.2 13.2 14.4 14.5C13.3 15.3 13 16.2 13 17.8"/>
+              <circle cx="13" cy="22.8" r="1.45" fill="#FDF2F8" stroke="none"/>
+            </svg>
+            <span class="stream-card-label">Something<br>Else?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TORN PARCHMENT PAPER SECTION ================= -->
+    <section class="paper-section" aria-labelledby="paper-heading">
+      <!-- Two-layer seamless torn paper background -->
+      <div class="paper-edge-cap" aria-hidden="true">
+        <img class="paper-edge-img" src="assets/torn-paper.png" alt="" width="1536" height="1024">
+      </div>
+      <div class="paper-body-fill" aria-hidden="true"></div>
+
+      <div class="paper-inner">
+        <!-- Editorial Row -->
+        <div class="editorial-row">
+          <div class="trophy-wrap" aria-hidden="true">
+            <svg width="96" height="82" viewBox="0 0 110 94" fill="none" stroke="#181A27" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M26 26L14 19" stroke-width="2"/>
+              <path d="M22 39L10 38" stroke-width="1.8"/>
+              <path d="M28 52L18 57" stroke-width="1.8"/>
+              <path d="M82 24L94 17" stroke-width="2"/>
+              <path d="M86 38L98 37" stroke-width="1.8"/>
+              <path d="M81 51L91 56" stroke-width="1.8"/>
+              <circle cx="38" cy="14" r="1.7" fill="#181A27" stroke="none"/>
+              <circle cx="71" cy="13" r="1.7" fill="#181A27" stroke="none"/>
+              <circle cx="91" cy="28" r="2.6" stroke-width="1.7"/>
+              <circle cx="15" cy="49" r="1.5" fill="#181A27" stroke="none"/>
+              <path d="M36 22H72L68.5 47C67.4 55 61.8 60.5 54 60.5C46.2 60.5 40.6 55 39.5 47L36 22Z" stroke-width="2.5" fill="rgba(255,255,255,0.25)"/>
+              <path d="M36.8 27.5C29.5 27.2 26.8 33.8 29 40.5C30.8 46 35.5 47.5 39.6 46.8" stroke-width="2.3"/>
+              <path d="M71.2 27.5C78.5 27.2 81.2 33.8 79 40.5C77.2 46 72.5 47.5 68.4 46.8" stroke-width="2.3"/>
+              <path d="M44 29C44.5 36 46 43 48.5 48" stroke-width="1.5" opacity="0.65"/>
+              <path d="M54 60.5V71" stroke-width="2.6"/>
+              <path d="M43 72H65L67.5 79.5H40.5L43 72Z" stroke-width="2.3" fill="rgba(255,255,255,0.2)"/>
+              <path d="M36 80.5H72" stroke-width="2.4"/>
+            </svg>
+          </div>
+
+          <h2 id="paper-heading" class="editorial-heading">
+            <span class="editorial-line1">Not Just a Test,</span>
+            <span class="editorial-line2">
+              <span class="clarity-phrase">
+                A Clarity Upgrade
+                <svg class="clarity-underline" viewBox="0 0 264 15" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="paperPinkGrad" x1="0" y1="8" x2="264" y2="4" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FA3D92"/>
+                      <stop offset="70%" stop-color="#FF4C9E"/>
+                      <stop offset="100%" stop-color="#FF74B4" stop-opacity="0.78"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M4 11.2C76 7.8 172 4.6 259 3.6" stroke="url(#paperPinkGrad)" stroke-width="4.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="future-phrase">for Your Future.</span>
+            </span>
+          </h2>
+
+          <svg class="loop-arrow-svg" viewBox="0 0 112 54" fill="none" stroke="#181A27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 22C20 46 46 46 57 32C64 23 55 15 49 23C43 31 54 44 74 39C89 35 98 22 104 8"/>
+            <path d="M95 12L104.5 7L107.5 17"/>
+          </svg>
+
+          <div class="hand-oval-wrap">
+            <svg class="hand-oval-svg" viewBox="0 0 164 106" fill="none" stroke="#191B2A" stroke-linecap="round" aria-hidden="true">
+              <path d="M84 6C128 5 158 24 158 53C158 83 124 100 81 100C38 100 6 82 6 52C6 23 41 7 89 8" stroke-width="2.2"/>
+              <path d="M18 22C36 10 66 5 94 6" stroke-width="1.2" opacity="0.55"/>
+            </svg>
+            <div class="hand-oval-text">
+              Your Streams<br>
+              Your Skills<br>
+              Your Next 5 Years
+            </div>
+          </div>
+        </div>
+
+        <!-- Upgraded Reward Banner Card -->
+        <div class="reward-card">
+          <div class="reward-visual">
+            <svg class="gift-svg" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="boxFront" x1="18" y1="36" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FCD374"/>
+                  <stop offset="55%" stop-color="#F1A545"/>
+                  <stop offset="100%" stop-color="#CD7528"/>
+                </linearGradient>
+                <linearGradient id="boxSide" x1="56" y1="38" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E58D35"/>
+                  <stop offset="100%" stop-color="#AD541A"/>
+                </linearGradient>
+                <linearGradient id="lidGrad" x1="14" y1="26" x2="82" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE49C"/>
+                  <stop offset="55%" stop-color="#F6B959"/>
+                  <stop offset="100%" stop-color="#D9812D"/>
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="40" y1="12" x2="58" y2="84" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF0C4"/>
+                  <stop offset="50%" stop-color="#F8BA5C"/>
+                  <stop offset="100%" stop-color="#D47422"/>
+                </linearGradient>
+                <linearGradient id="bowLoopL" x1="22" y1="10" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE7A6"/>
+                  <stop offset="100%" stop-color="#E48E32"/>
+                </linearGradient>
+                <linearGradient id="bowLoopR" x1="48" y1="10" x2="74" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE7A6"/>
+                  <stop offset="100%" stop-color="#D77C25"/>
+                </linearGradient>
+              </defs>
+              <rect x="20" y="38" width="56" height="44" rx="5" fill="url(#boxFront)"/>
+              <path d="M56 38H71C73.8 38 76 40.2 76 43V77C76 79.8 73.8 82 71 82H56V38Z" fill="url(#boxSide)" opacity="0.55"/>
+              <rect x="15" y="28" width="66" height="14" rx="4" fill="url(#lidGrad)"/>
+              <path d="M16 41.5H80" stroke="rgba(120,53,15,0.38)" stroke-width="2"/>
+              <rect x="42.5" y="28" width="11" height="54" fill="url(#ribbonGrad)"/>
+              <path d="M47 28C39 28 24 26 24 17.5C24 11.5 32.5 10.5 39.5 16.5C43.5 20 46 24.5 47 28Z" fill="url(#bowLoopL)"/>
+              <path d="M49 28C57 28 72 26 72 17.5C72 11.5 63.5 10.5 56.5 16.5C52.5 20 50 24.5 49 28Z" fill="url(#bowLoopR)"/>
+              <path d="M29 19C32.5 17.5 38.5 20 43.5 25" stroke="rgba(160,72,18,0.45)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M67 19C63.5 17.5 57.5 20 52.5 25" stroke="rgba(160,72,18,0.45)" stroke-width="2" stroke-linecap="round"/>
+              <rect x="43" y="21.5" width="10" height="8.5" rx="3.5" fill="#FCD374" stroke="#C86D20" stroke-width="1"/>
+            </svg>
+            <span class="reward-pill">REWARD</span>
+          </div>
+
+          <div class="reward-divider" aria-hidden="true"></div>
+
+          <div class="reward-body">
+            <div class="reward-top-row">
+              <h3 class="reward-title">Complete Your Assessment &amp; Get:</h3>
+              <span class="reward-value-pill">Grades 8, 9 &amp; 10 • Early Clarity Advantage</span>
+            </div>
+            <ul class="reward-list">
+              <li class="reward-item">
+                <svg class="reward-check" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-8.5"/>
+                </svg>
+                <span>Your Best-Fit Stream</span>
+              </li>
+              <li class="reward-item">
+                <svg class="reward-check" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-8.5"/>
+                </svg>
+                <span>Top Career Options &amp; Skills</span>
+              </li>
+              <li class="reward-item">
+                <svg class="reward-check" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-8.5"/>
+                </svg>
+                <span>Personalised Career Roadmap</span>
+              </li>
+              <li class="reward-item">
+                <svg class="reward-check" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-8.5"/>
+                </svg>
+                <span>Exclusive Resources &amp; Guidance</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" class="cta-btn reward-inline-cta" data-open-start-modal>
+            <span>Unlock My Stream Fit</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Interactive 1-Click Warm-Up Teaser (Foot-in-the-Door Hook) -->
+        <div class="warmup-card" aria-labelledby="warmup-title">
+          <div class="warmup-head">
+            <span class="warmup-kicker">Quick 3-Second Warm-Up • Before Stream Selection Locks In</span>
+            <div class="warmup-progress-wrap">
+              <span id="warmup-pct">0% Started</span>
+              <div class="warmup-progress-track" aria-hidden="true">
+                <div class="warmup-progress-bar" id="warmup-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="warmup-title" class="warmup-question">Which of these feels closest to your vibe?</h3>
+
+          <div class="warmup-options" role="group" aria-label="Quick career vibe selector">
+            <button type="button" class="warmup-option" aria-pressed="false" data-vibe="Builder & Problem Solver" data-insight="Strong Analytical & Systems signal — fields like AI Engineering, Data Science & Architecture often rank 90%+ for this profile.">
+              <span class="warmup-opt-badge">A</span>
+              <span class="warmup-opt-title">Builder &amp; Problem Solver</span>
+              <span class="warmup-opt-sub">Love cracking logic, tech, or how things work.</span>
+            </button>
+            <button type="button" class="warmup-option" aria-pressed="false" data-vibe="Strategist & Wealth Maker" data-insight="High Strategic & Market signal — FinTech, Quantitative Finance, Management & Economics paths fit your instincts.">
+              <span class="warmup-opt-badge">B</span>
+              <span class="warmup-opt-title">Strategist &amp; Wealth Maker</span>
+              <span class="warmup-opt-sub">Drawn to markets, numbers, deals &amp; startups.</span>
+            </button>
+            <button type="button" class="warmup-option" aria-pressed="false" data-vibe="Creator & Human Storyteller" data-insight="Expressive & Empathy signal — Product Design, Media, Law & Behavioral Psychology align strongly with this mindset.">
+              <span class="warmup-opt-badge">C</span>
+              <span class="warmup-opt-title">Creator &amp; Storyteller</span>
+              <span class="warmup-opt-sub">Energised by design, people, media &amp; ideas.</span>
+            </button>
+            <button type="button" class="warmup-option" aria-pressed="false" data-vibe="Multi-Passionate Hybrid" data-insight="Rare Interdisciplinary signal — new-age combinations like Tech + Design or Bio + Business fit you far better than old labels.">
+              <span class="warmup-opt-badge">D</span>
+              <span class="warmup-opt-title">Multi-Passionate Hybrid</span>
+              <span class="warmup-opt-sub">Curiosity spans science, business &amp; creativity.</span>
+            </button>
+          </div>
+
+          <div class="warmup-result" id="warmup-result" hidden aria-live="polite">
+            <div>
+              <p class="warmup-insight-title" id="warmup-insight-label">Early Signal Detected</p>
+              <p class="warmup-insight-copy" id="warmup-insight-copy"></p>
+            </div>
+            <button type="button" class="cta-btn warmup-cta-btn" data-open-start-modal>
+              <span>Unlock Full Stream Match</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DARK COSMIC CONVERSION CONTINUATION ================= -->
+    <div class="dark-sections">
+      <!-- Section A: Tangible Report Preview -->
+      <section class="section-shell section-shell--tight-top" aria-labelledby="preview-heading">
+        <div class="preview-grid">
+          <div>
+            <span class="section-eyebrow">Most Grade 8–10 Students Guess Blindly</span>
+            <h2 id="preview-heading" class="section-heading">
+              See Your <span class="gradient-text">Exact Stream Fit</span> Before Class 11 Locks You In.
+            </h2>
+            <p class="preview-lead">
+              78% of students regret choosing Science, Commerce, or Arts from peer pressure or a single exam score—while ahead-of-the-curve Grade 8–10 students are already mapping their 5&#8209;year edge early.
+            </p>
+            <ul class="preview-points">
+              <li class="preview-point">
+                <span class="preview-point-icon" aria-hidden="true">✓</span>
+                <span><strong>Ranked Stream Match %</strong> across Science, Commerce, Humanities &amp; interdisciplinary tracks.</span>
+              </li>
+              <li class="preview-point">
+                <span class="preview-point-icon" aria-hidden="true">✓</span>
+                <span><strong>Top 5 Future-Proof Careers</strong> with required subjects, entrance exams, and emerging skill gaps.</span>
+              </li>
+              <li class="preview-point">
+                <span class="preview-point-icon" aria-hidden="true">✓</span>
+                <span><strong>Grade 8–10 to College Milestones</strong> from right now through stream selection to your dream college admission.</span>
+              </li>
+            </ul>
+            <button type="button" class="cta-btn preview-cta-btn" data-open-start-modal>
+              <span>Discover My Stream Fit Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="report-mockup" aria-label="Sample FINDCOLLEGE.AI Stream Fit Report Preview">
+            <div class="report-mock-head">
+              <span class="brand-lockup">
+                <img class="brand-lockup-img" src="assets/logo-cube.png" alt="" width="22" height="22">
+                <span class="brand-name report-mock-brand">
+                  <span class="brand-regular">FINDCOLLEGE</span><strong class="brand-bold">.AI</strong>
+                </span>
+              </span>
+              <span class="report-mock-tag">Sample Clarity Blueprint</span>
+            </div>
+
+            <div class="report-bars">
+              <div class="report-bar-row">
+                <div class="report-bar-label">
+                  <span>Science + AI &amp; Systems</span>
+                  <span class="report-bar-pct">91% Match</span>
+                </div>
+                <div class="report-bar-track"><div class="report-bar-fill" style="inline-size: 91%;"></div></div>
+              </div>
+              <div class="report-bar-row">
+                <div class="report-bar-label">
+                  <span>Commerce + FinTech &amp; Strategy</span>
+                  <span class="report-bar-pct">78% Match</span>
+                </div>
+                <div class="report-bar-track"><div class="report-bar-fill" style="inline-size: 78%;"></div></div>
+              </div>
+              <div class="report-bar-row">
+                <div class="report-bar-label">
+                  <span>Design, Media &amp; Psychology</span>
+                  <span class="report-bar-pct">69% Match</span>
+                </div>
+                <div class="report-bar-track"><div class="report-bar-fill" style="inline-size: 69%;"></div></div>
+              </div>
+            </div>
+
+            <div class="report-lock-banner">
+              <span class="report-lock-text">Your peers are already seeing their match % — don't guess yours</span>
+              <button type="button" class="report-lock-btn" data-open-start-modal>Unlock My Match →</button>
+            </div>
+
+            <div class="report-roadmap-strip">
+              <div class="roadmap-node">
+                <span class="roadmap-yr">Grades 8–10</span>
+                <span class="roadmap-goal">Best Stream</span>
+              </div>
+              <div class="roadmap-node">
+                <span class="roadmap-yr">Class 11–12</span>
+                <span class="roadmap-goal">Core Subjects</span>
+              </div>
+              <div class="roadmap-node">
+                <span class="roadmap-yr">Year 3–4</span>
+                <span class="roadmap-goal">Target Exams</span>
+              </div>
+              <div class="roadmap-node">
+                <span class="roadmap-yr">Year 5</span>
+                <span class="roadmap-goal">Dream College</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Frictionless 3-Step Flow -->
+      <section class="section-shell" aria-labelledby="steps-heading">
+        <div class="steps-header">
+          <span class="section-eyebrow">Exclusively for Grades 8, 9 &amp; 10</span>
+          <h2 id="steps-heading" class="section-heading">Get Ahead of 90% of Peers in <span class="gradient-text">3 Fast Steps</span></h2>
+          <p class="steps-sub">No trick questions, no boring school syllabus tests—just honest prompts built around how you think and what excites you.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3 class="step-title">Share Your Basics</h3>
+            <p class="step-desc">Enter your name, contact, and current grade (Class 8, 9, or 10) in 15 seconds to calibrate your benchmarks.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3 class="step-title">Complete the 5-Min Flow</h3>
+            <p class="step-desc">Answer quick scenario and interest prompts while our AI evaluates 24 aptitude and career-fit signals.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3 class="step-title">Get Your 5-Year Roadmap</h3>
+            <p class="step-desc">Receive your best-fit stream, high-growth career picks, entrance exam list, and curated next steps.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section C: Student Outcomes -->
+      <section class="section-shell" aria-labelledby="stories-heading">
+        <div class="steps-header">
+          <span class="section-eyebrow">Trusted by 1.2L+ Students</span>
+          <h2 id="stories-heading" class="section-heading">From Confusion to <span class="gradient-text">Unshakeable Confidence</span></h2>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card">
+            <div>
+              <div class="story-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="story-quote">“Everyone told me to pick PCM blindly after pre-boards. Taking this before stream selection showed my real spike in Economics + Data Analytics—and my parents loved the 5-year roadmap.”</p>
+              <span class="story-outcome">Matched: Commerce + Applied Maths (93%)</span>
+            </div>
+            <div class="story-author">
+              <span class="story-name">Aarav Sharma</span>
+              <span class="story-meta">Class 10 Student • Delhi</span>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div>
+              <div class="story-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="story-quote">“Most of my classmates still have no clue what comes after Class 10. Discovering UX Design, Behavioral Science, and Product Strategy in 5 minutes gave me a massive 2-year head start.”</p>
+              <span class="story-outcome">Matched: Humanities + Product Design (95%)</span>
+            </div>
+            <div class="story-author">
+              <span class="story-name">Ananya Iyer</span>
+              <span class="story-meta">Class 9 Student • Bengaluru</span>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div>
+              <div class="story-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="story-quote">“I didn't realise how early top students start aligning skills with their stream. In 5 minutes I got exact subjects, future skills, and milestones to aim for before Class 11.”</p>
+              <span class="story-outcome">Matched: PCB + Bio-Innovation (90%)</span>
+            </div>
+            <div class="story-author">
+              <span class="story-name">Rohan Kulkarni</span>
+              <span class="story-meta">Class 8 Student • Pune</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section D: Final Urgency CTA -->
+      <section class="section-shell" aria-labelledby="final-cta-heading">
+        <div class="final-cta-box">
+          <div class="live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>340+ Grade 8–10 students locked in their stream clarity today</span>
+          </div>
+          <h2 id="final-cta-heading" class="section-heading">
+            While Others Guess Their Stream, <span class="gradient-text">You Can Know Yours Today.</span>
+          </h2>
+          <p class="final-cta-sub">
+            Don't wait until stream selection deadlines force a rushed decision. Discover your best-fit stream, top career options, and 5&#8209;year roadmap in the next 5 minutes.
+          </p>
+          <button type="button" class="cta-btn final-cta-btn" data-open-start-modal>
+            <span>Start Your Assessment</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <p class="risk-reversal">Exclusively for Grades 8, 9 &amp; 10 • 5-Minute Assessment • Personalised 5-Year Roadmap</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span class="brand-lockup">
+          <img class="brand-lockup-img" src="assets/logo-cube.png" alt="" width="28" height="28">
+          <span class="brand-name"><span class="brand-regular">FINDCOLLEGE</span><strong class="brand-bold">.AI</strong></span>
+        </span>
+        <span>AI-Powered Stream Fit &amp; 5&#8209;Year Career Clarity</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ================= 2-STEP START POP-UP MODAL ================= -->
+  <dialog id="start-modal" class="assessment-dialog" closedby="any" aria-labelledby="modal-heading">
+    <div class="dialog-head">
+      <span class="brand-lockup">
+        <img class="brand-lockup-img" src="assets/logo-cube.png" alt="" width="26" height="26">
+        <span class="brand-name dialog-brand">
+          <span class="brand-regular">FINDCOLLEGE</span><strong class="brand-bold">.AI</strong>
+        </span>
+      </span>
+      <button type="button" class="dialog-close" id="modal-close-btn" aria-label="Close pop-up">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-progress">
+      <div class="modal-progress-label">
+        <span id="modal-step-text">Step 1 of 2 — Personalise Your Assessment</span>
+        <span id="modal-step-pct">50%</span>
+      </div>
+      <div class="modal-progress-track" aria-hidden="true">
+        <div class="modal-progress-fill" id="modal-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Step 1: Student Intake Form (Name, Email, Phone, Current Class) -->
+    <div id="modal-step-1" class="step1-panel">
+      <h2 id="modal-heading" class="dialog-title">Start Your Grade 8–10 Stream Fit Assessment</h2>
+      <p class="dialog-subtitle">Takes 15 seconds. Calibrated specifically for Class 8, 9 &amp; 10 students before stream selection.</p>
+
+      <form id="student-intake-form" class="intake-form" method="post" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="student-name">Full Name <span aria-hidden="true">*</span></label>
+          <input
+            class="form-control"
+            type="text"
+            id="student-name"
+            name="name"
+            placeholder="e.g., Aarav Sharma"
+            autocomplete="name"
+            enterkeyhint="next"
+            aria-describedby="err-name"
+            required
+          >
+          <span class="field-error" id="err-name" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="student-email">Email Address <span aria-hidden="true">*</span></label>
+          <input
+            class="form-control"
+            type="email"
+            id="student-email"
+            name="email"
+            inputmode="email"
+            placeholder="e.g., aarav@example.com"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="err-email"
+            required
+          >
+          <span class="field-error" id="err-email" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="student-phone">Phone Number <span aria-hidden="true">*</span></label>
+          <input
+            class="form-control"
+            type="tel"
+            id="student-phone"
+            name="phone"
+            inputmode="tel"
+            placeholder="e.g., +91 98765 43210"
+            autocomplete="tel"
+            enterkeyhint="next"
+            aria-describedby="err-phone"
+            required
+          >
+          <span class="field-error" id="err-phone" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="student-class">Current Class <span aria-hidden="true">*</span></label>
+          <select
+            class="form-control"
+            id="student-class"
+            name="currentClass"
+            aria-describedby="err-class"
+            required
+          >
+            <option value="">Select your current class</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+          </select>
+          <span class="field-error" id="err-class" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="cta-btn intake-submit-btn">
+          <span>Continue to Next Step</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+        <p class="intake-privacy">Your data stays 100% private. Zero spam.</p>
+      </form>
+    </div>
+
+    <!-- Step 2: Configurable Next-Step Container -->
+    <div id="modal-step-2" class="step2-panel" hidden>
+      <h2 id="step2-heading" class="dialog-title" tabindex="-1">You're All Set, <span id="step2-student-name">Student</span>!</h2>
+      <p class="dialog-subtitle">Your profile is saved and calibrated. Ready to proceed to the next step.</p>
+
+      <div class="step2-summary" id="step2-summary"></div>
+
+      <!-- CONFIGURE YOUR NEXT STEP HERE OR VIA window.FINDCOLLEGE_CONFIG -->
+      <div class="step2-hook-box" id="next-step-mount">
+        <strong>Next Step Ready:</strong> Set <code>window.FINDCOLLEGE_CONFIG.NEXT_STEP_URL</code> or <code>onAssessmentStart(studentData)</code> in the script below to route directly into your quiz flow or render your custom step inside <code>#next-step-mount</code>.
+      </div>
+
+      <div class="step2-actions">
+        <button type="button" class="btn-ghost" id="edit-details-btn">← Edit Details</button>
+        <button type="button" class="cta-btn" style="block-size: 46px; padding-inline: 22px; font-size: 15px;" id="step2-done-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /**
+     * FINDCOLLEGE.AI Next-Step Configuration Hook
+     * 1. Set NEXT_STEP_URL (e.g. "/assessment.html" or "https://app.findcollege.ai/quiz")
+     *    to redirect automatically after the user submits Step 1.
+     * 2. Or implement onAssessmentStart(studentData) to mount your own quiz step
+     *    directly inside document.getElementById('next-step-mount').
+     */
+    window.FINDCOLLEGE_CONFIG = {
+      NEXT_STEP_URL: "",
+      onAssessmentStart: null
+    };
+
+    (() => {
+      const dialog = document.getElementById('start-modal');
+      const closeBtn = document.getElementById('modal-close-btn');
+      const openButtons = document.querySelectorAll('[data-open-start-modal]');
+      const form = document.getElementById('student-intake-form');
+      const step1Panel = document.getElementById('modal-step-1');
+      const step2Panel = document.getElementById('modal-step-2');
+      const stepText = document.getElementById('modal-step-text');
+      const stepPct = document.getElementById('modal-step-pct');
+      const progressFill = document.getElementById('modal-progress-fill');
+      const step2Heading = document.getElementById('step2-heading');
+      const step2Name = document.getElementById('step2-student-name');
+      const step2Summary = document.getElementById('step2-summary');
+      const editDetailsBtn = document.getElementById('edit-details-btn');
+      const step2DoneBtn = document.getElementById('step2-done-btn');
+
+      let selectedWarmup = '';
+
+      // Warm-up interactive card logic
+      const warmupButtons = document.querySelectorAll('.warmup-option');
+      const warmupPct = document.getElementById('warmup-pct');
+      const warmupBar = document.getElementById('warmup-bar');
+      const warmupResult = document.getElementById('warmup-result');
+      const warmupInsightLabel = document.getElementById('warmup-insight-label');
+      const warmupInsightCopy = document.getElementById('warmup-insight-copy');
+
+      warmupButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          warmupButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          selectedWarmup = btn.dataset.vibe || '';
+          if (warmupPct) warmupPct.textContent = '15% Started';
+          if (warmupBar) warmupBar.style.inlineSize = '15%';
+          if (warmupInsightLabel) warmupInsightLabel.textContent = `Signal Detected: ${selectedWarmup}`;
+          if (warmupInsightCopy) warmupInsightCopy.textContent = btn.dataset.insight || '';
+          if (warmupResult) warmupResult.hidden = false;
+        });
+      });
+
+      // Modal open/close
+      const showStep1 = () => {
+        step1Panel.hidden = false;
+        step2Panel.hidden = true;
+        stepText.textContent = 'Step 1 of 2 — Personalise Your Assessment';
+        stepPct.textContent = '50%';
+        progressFill.style.inlineSize = '50%';
+      };
+
+      const showStep2 = (data) => {
+        step1Panel.hidden = true;
+        step2Panel.hidden = false;
+        stepText.textContent = 'Step 2 of 2 — Ready to Begin';
+        stepPct.textContent = '100%';
+        progressFill.style.inlineSize = '100%';
+        step2Name.textContent = data.name.split(/\s+/)[0] || data.name;
+        step2Summary.textContent = `${data.name} • ${data.currentClass} • ${data.email} • ${data.phone}` +
+          (data.warmupChoice ? ` • Vibe: ${data.warmupChoice}` : '');
+        step2Heading.focus();
+      };
+
+      openButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showStep1();
+          if (dialog && typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          }
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => dialog.close());
+      }
+      if (step2DoneBtn) {
+        step2DoneBtn.addEventListener('click', () => dialog.close());
+      }
+      if (editDetailsBtn) {
+        editDetailsBtn.addEventListener('click', () => {
+          showStep1();
+          document.getElementById('student-name').focus();
+        });
+      }
+
+      // Field validation helpers (validate on blur if edited, clear on input, route focus on submit)
+      const fields = [
+        {
+          el: document.getElementById('student-name'),
+          errEl: document.getElementById('err-name'),
+          validate: (v) => v.trim().length >= 2 ? '' : 'Please enter your full name.'
+        },
+        {
+          el: document.getElementById('student-email'),
+          errEl: document.getElementById('err-email'),
+          validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.'
+        },
+        {
+          el: document.getElementById('student-phone'),
+          errEl: document.getElementById('err-phone'),
+          validate: (v) => v.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a valid 10-digit phone number.'
+        },
+        {
+          el: document.getElementById('student-class'),
+          errEl: document.getElementById('err-class'),
+          validate: (v) => v ? '' : 'Please select your current class.'
+        }
+      ];
+
+      const checkField = (field) => {
+        const msg = field.validate(field.el.value);
+        field.errEl.textContent = msg;
+        field.el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        field.el.setCustomValidity(msg);
+        return !msg;
+      };
+
+      fields.forEach((field) => {
+        let touched = false;
+        field.el.addEventListener('input', () => {
+          if (field.el.getAttribute('aria-invalid') === 'true') {
+            checkField(field);
+          } else {
+            field.el.setCustomValidity('');
+          }
+        });
+        field.el.addEventListener('change', () => {
+          touched = true;
+          checkField(field);
+        });
+        field.el.addEventListener('blur', () => {
+          if (field.el.value.trim().length > 0 || touched) {
+            touched = true;
+            checkField(field);
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+        fields.forEach((field) => {
+          const valid = checkField(field);
+          if (!valid && !firstInvalid) {
+            firstInvalid = field.el;
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const studentData = {
+          name: fields[0].el.value.trim(),
+          email: fields[1].el.value.trim(),
+          phone: fields[2].el.value.trim(),
+          currentClass: fields[3].el.value,
+          warmupChoice: selectedWarmup,
+          submittedAt: new Date().toISOString()
+        };
+
+        try {
+          sessionStorage.setItem('findcollege_student', JSON.stringify(studentData));
+        } catch (_) {}
+
+        window.dispatchEvent(new CustomEvent('findcollege:student-submitted', { detail: studentData }));
+
+        if (typeof window.FINDCOLLEGE_CONFIG.onAssessmentStart === 'function') {
+          window.FINDCOLLEGE_CONFIG.onAssessmentStart(studentData);
+        }
+
+        if (window.FINDCOLLEGE_CONFIG.NEXT_STEP_URL) {
+          window.location.href = window.FINDCOLLEGE_CONFIG.NEXT_STEP_URL;
+          return;
+        }
+
+        showStep2(studentData);
+      });
+    })();
+  </script>
+</body>
+</html>
